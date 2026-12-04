@@ -18,9 +18,9 @@ class AppNup < Formula
   # linked, so it does not conflict with the less of Homebrew.  Keep it
   # the same as Formula/less.rb.
   resource "less" do
-    url "https://github.com/kaz-utashiro/less/archive/82a7a5e7c5245bac3fcd78b6f3f2757bef9602dc.tar.gz"
-    version "713x.5"
-    sha256 "a24607e35764444fdbcc82afb4f9b917a6ddaaa8a7f8aa27f343f140deb36859"
+    url "https://github.com/kaz-utashiro/less/archive/bda498f30ece06e56cd8bec34b5a23fe1284dec2.tar.gz"
+    version "715x"
+    sha256 "f2f9814147b68dd1ef06d13a3b2d77188b01d53e4cada02f30e7e6ec68019922"
   end
 
   def install
