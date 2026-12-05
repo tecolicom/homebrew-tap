@@ -1,8 +1,8 @@
 class AppAnsi2pdf < Formula
   desc "Render terminal output with ANSI sequences to PDF"
   homepage "https://github.com/tecolicom/App-ansi2pdf"
-  url "https://github.com/tecolicom/App-ansi2pdf/archive/refs/tags/v0.3.2.tar.gz"
-  sha256 "aae1bb4da8ee8a8ac871392e7acd2968f1d7edcd4c957d58498c284e94a22cef"
+  url "https://github.com/tecolicom/App-ansi2pdf/archive/refs/tags/v0.3.3.tar.gz"
+  sha256 "a05de54734478b69597d84a35793154efdb2cfa15c7dbfa0670ac6b948d10fab"
   license "MIT"
 
   depends_on "node"
