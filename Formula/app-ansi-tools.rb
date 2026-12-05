@@ -1,10 +1,9 @@
 class AppAnsiTools < Formula
   desc "ANSI terminal sequence aware text processing tools"
   homepage "https://github.com/tecolicom"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansicolumn-1.73.tar.gz"
-  version "1.730000"
-  sha256 "b4b4df5d75509f0ba6b98624be3674c8b84cccb16797b7a5523d2af97337c6e4"
-  revision 1
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansicolumn-1.74.tar.gz"
+  version "1.740000"
+  sha256 "1d82f85bb9ae7b615906a881dbd930bdb38060ed5f60f07521be673050283579"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "cpm"
@@ -15,13 +14,13 @@ class AppAnsiTools < Formula
   end
 
   resource "App-ansifold" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansifold-1.39.tar.gz"
-    sha256 "2baf3319ab887b2cb1a2c4d8d5c69ed8c04a1c78dbd71c0ace05ced600431bdd"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansifold-1.42.tar.gz"
+    sha256 "8e4811ea127bc535cf3edc72028f78e350399eb356c7bba6666521759cdb4f91"
   end
 
   resource "Text-ANSI-Image" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/Text-ANSI-Image-0.03.tar.gz"
-    sha256 "de20cdec22ba9cebdbbd07a4e3ba6e58edb56463693f2c7763e540e1dcc2e473"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/Text-ANSI-Image-0.06.tar.gz"
+    sha256 "be958558028d68194351f4684ae9b3668c63c775ffcc40c82bbb647e64a0c21f"
   end
 
   resource "Text-ANSI-Printf" do
