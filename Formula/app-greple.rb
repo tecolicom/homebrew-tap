@@ -1,8 +1,8 @@
 class AppGreple < Formula
   desc "Extensible grep with lexical expression and region handling"
   homepage "https://github.com/kaz-utashiro/greple"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-Greple-10.05.tar.gz"
-  sha256 "ee604c51b1fb97074d0abf6d9825593dcf1c90f5e594697e4359c6e5de3269ff"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-Greple-10.06.tar.gz"
+  sha256 "fb31309ab53d72d39ac507719cd8dabe0316083a9a513753242c453fb0f0162f"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "cpm"
