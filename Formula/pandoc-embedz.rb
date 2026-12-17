@@ -1,8 +1,8 @@
 class PandocEmbedz < Formula
   desc "Pandoc filter for embedding data-driven content using Jinja2 templates"
   homepage "https://github.com/tecolicom/pandoc-embedz"
-  url "https://files.pythonhosted.org/packages/source/p/pandoc-embedz/pandoc_embedz-0.22.1.tar.gz"
-  sha256 "f46a66dc198fa74863b9de4c8c78981341babd07cc317b542748caa780914d3e"
+  url "https://files.pythonhosted.org/packages/source/p/pandoc-embedz/pandoc_embedz-1.0.0.tar.gz"
+  sha256 "0406183ae688998eba220481a7abe5c7f492d17270ed5f5d160c810da2bec04d"
   license "MIT"
 
   depends_on "pandoc"

@@ -9,23 +9,23 @@ class AppAnsiTools < Formula
   depends_on "cpm"
 
   resource "App-ansiecho" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansiecho-1.10.tar.gz"
-    sha256 "112fd52803e5f40be216baff3105e2c01dd9a44d0a152e42e9e4a389418fcc6e"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansiecho-1.11.tar.gz"
+    sha256 "d051639793d439da29ce96d3af0a6d8dc16d03f2e3cbda5216f8855d6cb8cb9e"
   end
 
   resource "App-ansifold" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansifold-1.42.tar.gz"
-    sha256 "8e4811ea127bc535cf3edc72028f78e350399eb356c7bba6666521759cdb4f91"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansifold-1.43.tar.gz"
+    sha256 "8eea038aca8285cb5dfc30dd69abd1277e1970b7de2e2a0abb7fd7181cd8fc47"
   end
 
   resource "Text-ANSI-Image" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/Text-ANSI-Image-0.06.tar.gz"
-    sha256 "be958558028d68194351f4684ae9b3668c63c775ffcc40c82bbb647e64a0c21f"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/Text-ANSI-Image-0.07.tar.gz"
+    sha256 "b95dacae859914847c41482cf8c8cf5a986859974f69d993e4181814f54067a3"
   end
 
   resource "Text-ANSI-Printf" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/Text-ANSI-Printf-2.07.tar.gz"
-    sha256 "8be4b96b8a6081e87561725e867b8524b4818290ceb1174156f33aaeac867e46"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/Text-ANSI-Printf-2.08.tar.gz"
+    sha256 "dbb40bef92985e6f7d05d7ae16d5caf94754460638fb18884844d12f535d0ca5"
   end
 
   def install
