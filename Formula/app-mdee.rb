@@ -1,8 +1,8 @@
 class AppMdee < Formula
   desc "em·dee, Markdown Easy on the Eyes"
   homepage "https://github.com/tecolicom/App-mdee"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-mdee-1.38.tar.gz"
-  sha256 "315616a8cdec1eb46546ccf4ad952a7d4ee15277b08a19f16d600aa6293306f5"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-mdee-1.39.tar.gz"
+  sha256 "c942a2c08d389e9b6896c234430b15000502cb81e4f24ace66dd591a68eb641a"
   license "MIT"
 
   depends_on "cpm"
