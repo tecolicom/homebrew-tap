@@ -1,8 +1,8 @@
 class AppNup < Formula
   desc "n-up, multi-column paged output for commands and files"
   homepage "https://github.com/tecolicom/App-nup"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-nup-2.02.tar.gz"
-  sha256 "1a26254df9f3064c9ddfffa7b61a9fcc484ba81d1aa68fbb53fd8eecd9b540c2"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-nup-2.03.tar.gz"
+  sha256 "56ac34cacbbb53c14b2d842ac34e42db12ccc4390cdf7e812a3c50c6159a10ee"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "autoconf" => :build
@@ -18,9 +18,9 @@ class AppNup < Formula
   # linked, so it does not conflict with the less of Homebrew.  Keep it
   # the same as Formula/less.rb.
   resource "less" do
-    url "https://github.com/kaz-utashiro/less/archive/d586e229150fb81562e5c772f37fc1a89042ac92.tar.gz"
-    version "715x.1"
-    sha256 "364880e8720ebd015e3ba88641886fb947bf6702d09a419f77d69d54ffca6400"
+    url "https://github.com/kaz-utashiro/less/archive/4af5c1cdf261dc1562b7368bb33dc7b8d44d8e40.tar.gz"
+    version "715.2"
+    sha256 "6419ea9f1f3f305f771bf59a1a77957d32c1e78a421830e4172ba4ce5d2053c9"
   end
 
   def install

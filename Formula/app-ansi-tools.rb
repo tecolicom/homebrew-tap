@@ -5,12 +5,13 @@ class AppAnsiTools < Formula
   version "1.740000"
   sha256 "1d82f85bb9ae7b615906a881dbd930bdb38060ed5f60f07521be673050283579"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
+  revision 1
 
   depends_on "cpm"
 
   resource "App-ansiecho" do
-    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansiecho-1.11.tar.gz"
-    sha256 "d051639793d439da29ce96d3af0a6d8dc16d03f2e3cbda5216f8855d6cb8cb9e"
+    url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansiecho-1.12.tar.gz"
+    sha256 "04f35a78b36879e3100bbf0f9be01f178d99e8a8a5910d68ab9617880d36b8f7"
   end
 
   resource "App-ansifold" do
