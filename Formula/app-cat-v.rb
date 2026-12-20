@@ -1,8 +1,8 @@
 class AppCatV < Formula
   desc "Visualize non-printing characters"
   homepage "https://github.com/tecolicom/App-cat-v"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-cat-v-1.06.tar.gz"
-  sha256 "ac571aeff9e9d4ae760b0a1ccbaac13f3f73284573f65810dbe52e82c8db8acd"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-cat-v-1.07.tar.gz"
+  sha256 "835d6076840250e17888438faf9bd5a321fbdaffa2a3c9be55eeeb47b7426440"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "cpm"

@@ -1,12 +1,17 @@
 class AppMdee < Formula
   desc "em·dee, Markdown Easy on the Eyes"
   homepage "https://github.com/tecolicom/App-mdee"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-mdee-1.40.tar.gz"
-  sha256 "d407a1811c6d5e7b5708b7d39d2fc90076e77a0445bb09b9d213f7ca16d6865e"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-mdee-1.41.tar.gz"
+  sha256 "fc7c84f0c75eda6766d6c9c3db6ffa4b660ef8a32f3958db69f7d6f9fb69a3a5"
   license "MIT"
 
   depends_on "cpm"
   depends_on "tecolicom/tap/app-nup"
+  # The highlighter of the code blocks (Text::ANSI::Highlight), and the
+  # parser of --refill without CommonMark.  It has no bottle on Intel
+  # macOS and on Sonoma or older, where it is built with GHC: mdee
+  # works without it, with no colors in code blocks (--without-pandoc).
+  depends_on "pandoc" => :recommended
 
   def install
     # Prevent superenv from injecting -mbranch-protection=standard
