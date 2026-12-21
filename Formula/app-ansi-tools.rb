@@ -1,9 +1,8 @@
 class AppAnsiTools < Formula
   desc "ANSI terminal sequence aware text processing tools"
   homepage "https://github.com/tecolicom"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansicolumn-1.75.tar.gz"
-  version "1.750000"
-  sha256 "eaf7335b2328fda0138635c35e4b78f98af318915e2e587700fddf1bed7e6dc8"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-ansicolumn-2.00.tar.gz"
+  sha256 "859b4d82515eff925b5e2aa351790c7f26d102f0a574cc3e28018a56f6e765eb"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "cpm"

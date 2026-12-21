@@ -1,8 +1,8 @@
 class AppNup < Formula
   desc "n-up, multi-column paged output for commands and files"
   homepage "https://github.com/tecolicom/App-nup"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-nup-2.03.tar.gz"
-  sha256 "56ac34cacbbb53c14b2d842ac34e42db12ccc4390cdf7e812a3c50c6159a10ee"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-nup-2.04.tar.gz"
+  sha256 "5566327c1a5513f0f9613d1d8552eec567fa61dd05983d3b48072673f1f0713d"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "autoconf" => :build
