@@ -4,6 +4,7 @@ class AppNup < Formula
   url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-nup-2.04.tar.gz"
   sha256 "5566327c1a5513f0f9613d1d8552eec567fa61dd05983d3b48072673f1f0713d"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
+  revision 1
 
   depends_on "autoconf" => :build
   depends_on "cpm"
@@ -18,9 +19,9 @@ class AppNup < Formula
   # linked, so it does not conflict with the less of Homebrew.  Keep it
   # the same as Formula/less.rb.
   resource "less" do
-    url "https://github.com/kaz-utashiro/less/archive/4af5c1cdf261dc1562b7368bb33dc7b8d44d8e40.tar.gz"
-    version "715.2"
-    sha256 "6419ea9f1f3f305f771bf59a1a77957d32c1e78a421830e4172ba4ce5d2053c9"
+    url "https://github.com/kaz-utashiro/less/archive/cd66813cd52340332372dcb3c4d79c804762f797.tar.gz"
+    version "716.1"
+    sha256 "97e0d99a14d7b3730cbdbf4d1e30c972aeceba456520de14c4e4133fceab01c8"
   end
 
   def install

@@ -1,9 +1,9 @@
 class Less < Formula
   desc "Pager less with --align-record and --align-shift for paged layouts"
   homepage "https://github.com/kaz-utashiro/less"
-  url "https://github.com/kaz-utashiro/less/archive/4af5c1cdf261dc1562b7368bb33dc7b8d44d8e40.tar.gz"
-  version "715.2"
-  sha256 "6419ea9f1f3f305f771bf59a1a77957d32c1e78a421830e4172ba4ce5d2053c9"
+  url "https://github.com/kaz-utashiro/less/archive/cd66813cd52340332372dcb3c4d79c804762f797.tar.gz"
+  version "716.1"
+  sha256 "97e0d99a14d7b3730cbdbf4d1e30c972aeceba456520de14c4e4133fceab01c8"
   license any_of: ["GPL-3.0-or-later", "BSD-2-Clause"]
 
   depends_on "autoconf" => :build
