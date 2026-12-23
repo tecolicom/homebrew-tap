@@ -1,10 +1,10 @@
 class SlClassic < Formula
   desc "sl runs across your terminal when you type sl"
   homepage "https://github.com/tecolicom/sl"
-  url "https://github.com/tecolicom/sl/archive/refs/tags/v2026.11.tar.gz"
-  sha256 "710e1c4ea329a7a25c9b278d51c6441637d26eecd1882c8832fc090f5ab3fc6a"
+  url "https://github.com/tecolicom/sl/archive/refs/tags/v2026.12.tar.gz"
+  sha256 "f78b9c42bfd4858e2076e0b735700f8fa51b501223c88c4c46a4e711f1bb1370"
   license "BSD-2-Clause"
-  version "2026.11"
+  version "2026.12"
 
   resource "sl-1992" do
     url "https://github.com/mtoyoda/sl/archive/923e7d7ebc5c1f009755bdeb789ac25658ccce03.tar.gz"
