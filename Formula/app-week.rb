@@ -2,10 +2,9 @@ class AppWeek < Formula
   desc "Colorful calendar command with ANSI color support"
   homepage "https://github.com/kaz-utashiro/App-week"
   url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-week-1.09.tar.gz"
+  version "1.090000"
   sha256 "14ecfc850b33983d255800f62e20ee7871e98614dd8ceb28d7f1356daae6f6e2"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
-  # 1.09 is older than 1.0701 to Homebrew, which compares 9 and 701
-  version_scheme 1
 
   depends_on "cpm"
 
