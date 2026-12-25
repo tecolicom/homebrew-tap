@@ -50,13 +50,20 @@ update_cpan_dist() {
     sed -i '' "${sha_line}s|sha256 \".*\"|sha256 \"${sha256}\"|" "$formula_file"
 
     # Homebrew compares the parts of a version as integers, so 1.63 is
-    # older than 1.6201 for it.  A formula with a version line gives the
-    # decimal version in six digits (1.63 -> 1.630000), which is in the
-    # same order as Perl takes it (v1.630.0).
+    # older than 1.6201 for it.  Give the decimal version in six digits
+    # (1.63 -> 1.630000) in the version line, which is in the same order
+    # as Perl takes it (v1.630.0).  Add the line to a formula without it.
+    # A resource has no order, so the line is not added to it.
     if [[ "$version" =~ ^[0-9]+\.[0-9]{1,6}$ ]]; then
         local normal
         normal=$(printf '%.6f' "$version")
-        sed -i '' "${url_line},${sha_line}s|^\( *version \)\".*\"|\1\"${normal}\"|" "$formula_file"
+        if sed -n "${url_line},${sha_line}p" "$formula_file" | grep -q '^ *version "'; then
+            sed -i '' "${url_line},${sha_line}s|^\( *version \)\".*\"|\1\"${normal}\"|" "$formula_file"
+        elif sed -n "${url_line}p" "$formula_file" | grep -q '^  url "'; then
+            sed -i '' "${url_line}a\\
+  version \"${normal}\"
+" "$formula_file"
+        fi
     fi
 
     return 0
