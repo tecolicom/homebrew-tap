@@ -1,5 +1,5 @@
 class ZupPager < Formula
-  desc "Show files in columns and pages, and Markdown formatted"
+  desc "Display files in columns and pages, and render Markdown"
   homepage "https://github.com/tecolicom/zup-pager"
   license "MIT"
 
@@ -79,8 +79,11 @@ class ZupPager < Formula
     assert_match version.to_s, shell_output("#{bin}/zup --version")
     (testpath/"a.md").write "# Heading\n\ntext\n"
     assert_match "Heading", shell_output("#{bin}/zup --pager= a.md")
-    # zup runs the less of libexec/less, which has --align-shift, and not
-    # the first one in PATH
+    # another less shows the version too, with a message of the option
+    output = shell_output("#{libexec}/less/bin/less --align-record=10 --align-shift -V 2>&1")
+    refute_match(/no .* option/, output)
+    # zup runs the less of libexec/less, and not the first one
+    # in PATH
     (testpath/"bin/less").write "#!/bin/sh\necho another less\n"
     (testpath/"bin/less").chmod 0755
     ENV.prepend_path "PATH", testpath/"bin"

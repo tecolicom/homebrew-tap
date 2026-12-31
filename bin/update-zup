@@ -29,11 +29,11 @@ for target in aarch64-apple-darwin x86_64-apple-darwin \
     new=$(awk -v t="-$target.tar.gz\"" -v s="$sha" -v v="$version" '
         on && /^ *sha256 "/ { sub(/"[^"]*"/, "\"" s "\""); on = 0; n++ }
         /^ *url "/ && index($0, t) {
-            sub(/zup-v[0-9.]+\/zup-[0-9.]+-/, "zup-v" v "/zup-" v "-"); on = 1
+            on = sub(/zup-v[0-9.]+\/zup-[0-9.]+-/, "zup-v" v "/zup-" v "-")
         }
         { print }
         END { exit n != 1 }' <<<"$new") || {
-        echo "update-zup: $formula has no archive of $target" >&2
+        echo "update-zup: $formula has no archive of $target, or its URL is not known" >&2
         exit 1
     }
 done

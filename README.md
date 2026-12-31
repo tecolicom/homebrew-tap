@@ -21,7 +21,7 @@ brew tap tecolicom/tap
 
 | Formula | Command | Description |
 |---------|---------|-------------|
-| [zup-pager](https://github.com/tecolicom/zup-pager#readme) | `zup` | Files in columns and pages, and Markdown formatted |
+| [zup-pager](https://github.com/tecolicom/zup-pager#readme) | `zup` | Files in columns and pages, and Markdown |
 | [app-nup](https://github.com/tecolicom/App-nup#readme) | [`nup`](https://metacpan.org/pod/App::nup) | N-up contents-aware page-layout |
 | | [`optex -Mup`](https://metacpan.org/pod/App::optex::up) | (bundled optex module) |
 | [app-mdee](https://github.com/tecolicom/App-mdee#readme) | [`mdee`](https://metacpan.org/pod/App::mdee) | Multi-column Markdown viewer with syntax highlighting |
