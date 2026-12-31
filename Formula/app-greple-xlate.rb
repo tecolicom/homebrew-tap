@@ -1,8 +1,9 @@
 class AppGrepleXlate < Formula
   desc "Greple module for translation support"
   homepage "https://github.com/kaz-utashiro/App-Greple-xlate"
-  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-Greple-xlate-2.03.tar.gz"
-  sha256 "81947b72ecbaf5f1fbb1a1ffe48ec2a6a77f271f934091a3fdd6b3967353cfef"
+  url "https://cpan.metacpan.org/authors/id/U/UT/UTASHIRO/App-Greple-xlate-2.04.tar.gz"
+  version "2.040000"
+  sha256 "bb453953243090bacad1b7dc046e9e7dea417b05501877d4e09e648fd937a1c8"
   license any_of: ["Artistic-1.0-Perl", "GPL-1.0-or-later"]
 
   depends_on "cpm"
