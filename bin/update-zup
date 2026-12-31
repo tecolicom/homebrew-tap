@@ -1,0 +1,38 @@
+#!/bin/bash
+# Update Formula/zup-pager.rb to a published release of zup
+# Usage: bin/update-zup VERSION [SHA256SUMS]
+#
+# Without the file, SHA256SUMS of the release is taken from GitHub.
+# Nothing is changed unless it has all the archives of the formula.
+
+set -eu
+cd "$(dirname "$0")/.."
+
+version=${1:?usage: update-zup VERSION [SHA256SUMS]}
+formula=${FORMULA:-Formula/zup-pager.rb}
+url=https://github.com/tecolicom/zup-pager/releases/download/zup-v$version/SHA256SUMS
+if [ $# -gt 1 ]; then sums=$(cat "$2"); else sums=$(curl -sSfL "$url"); fi
+
+new=$(cat "$formula")
+for target in aarch64-apple-darwin x86_64-apple-darwin \
+              aarch64-unknown-linux-musl x86_64-unknown-linux-musl; do
+    sha=$(awk -v f="zup-$version-$target.tar.gz" '$2 == f || $2 == "*" f { print $1 }' <<<"$sums")
+    if ! [[ $sha =~ ^[0-9a-f]{64}$ ]]; then
+        echo "update-zup: no sum of $target for $version" >&2
+        exit 1
+    fi
+    # the url of the target, and the sha256 line after it
+    new=$(awk -v t="-$target.tar.gz\"" -v s="$sha" -v v="$version" '
+        on && /^ *sha256 "/ { sub(/"[^"]*"/, "\"" s "\""); on = 0; n++ }
+        /^ *url "/ && index($0, t) {
+            sub(/zup-v[0-9.]+\/zup-[0-9.]+-/, "zup-v" v "/zup-" v "-"); on = 1
+        }
+        { print }
+        END { exit n != 1 }' <<<"$new") || {
+        echo "update-zup: $formula has no archive of $target" >&2
+        exit 1
+    }
+done
+new=$(sed "/^  revision [0-9]/d" <<<"$new")
+printf '%s\n' "$new" >"$formula"
+echo "$formula: $version"
