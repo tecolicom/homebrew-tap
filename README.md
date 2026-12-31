@@ -6,6 +6,16 @@ Text processing and terminal tools by [@tecolicom](https://github.com/tecolicom)
 
 ```bash
 brew tap tecolicom/tap
+brew trust tecolicom/tap
+```
+
+Homebrew asks you to trust a tap which is not its own. A formula named on the
+command line is trusted by itself, but the formulae it depends on are not. Many
+formulae here depend on others in this tap, and without `brew trust` they stop
+with:
+
+```
+Error: Refusing to load formula tecolicom/tap/app-nup from untrusted tap tecolicom/tap.
 ```
 
 ## Available Formulae
