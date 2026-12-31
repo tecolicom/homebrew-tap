@@ -9,6 +9,10 @@ set -eu
 cd "$(dirname "$0")/.."
 
 version=${1:?usage: update-zup VERSION [SHA256SUMS]}
+if ! [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "update-zup: the version is not N.N.N: $version" >&2
+    exit 1
+fi
 formula=${FORMULA:-Formula/zup-pager.rb}
 url=https://github.com/tecolicom/zup-pager/releases/download/zup-v$version/SHA256SUMS
 if [ $# -gt 1 ]; then sums=$(cat "$2"); else sums=$(curl -sSfL "$url"); fi

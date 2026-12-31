@@ -79,7 +79,12 @@ class ZupPager < Formula
     assert_match version.to_s, shell_output("#{bin}/zup --version")
     (testpath/"a.md").write "# Heading\n\ntext\n"
     assert_match "Heading", shell_output("#{bin}/zup --pager= a.md")
-    # zup finds the less of libexec/less, which has --align-shift
-    system libexec/"less/bin/less", "--align-shift", "-V"
+    # zup runs the less of libexec/less, which has --align-shift, and not
+    # the first one in PATH
+    (testpath/"bin/less").write "#!/bin/sh\necho another less\n"
+    (testpath/"bin/less").chmod 0755
+    ENV.prepend_path "PATH", testpath/"bin"
+    output = shell_output("#{bin}/zup --pager='less --align-shift --version' a.md")
+    assert_match(/^less \d/, output)
   end
 end
