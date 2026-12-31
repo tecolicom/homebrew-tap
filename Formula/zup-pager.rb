@@ -10,21 +10,21 @@ class ZupPager < Formula
   on_macos do
     on_arm do
       url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "9ad36baa4a243bc9cea55cd0e34356d0701e92beaa58da3eff57365649ff20df"
     end
     on_intel do
       url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "2f7d9e73dfe8e3a4365af5becd350887839d1dbc5a5eff5c78388470c9324a91"
     end
   end
   on_linux do
     on_arm do
       url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "4cae6ed9726264f123bee633db906e43fcd54a7599f9c4c9b5b65acb20c1e3d2"
     end
     on_intel do
       url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+      sha256 "9f7ebec7d175720bc19fea8f3b56102ab4e8361cc30459de1520c83f3e450517"
     end
   end
 
