@@ -1,0 +1,33 @@
+#!/bin/bash
+# Make the bottle of a formula of this tap for this machine, and test it
+# Usage: bin/make-bottle FORMULA DIR
+#
+# It installs the formula again, so it is for the CI and for containers.
+# DIR gets the bottle, its JSON, and the tag of the release for it.
+
+set -eu
+name=${1:?usage: make-bottle FORMULA DIR} dir=${2:?usage: make-bottle FORMULA DIR}
+formula=tecolicom/tap/$name
+if [ -e "$(brew --prefix)/opt/$name" ]; then
+    echo "make-bottle: $name is installed here; it would be replaced" >&2
+    exit 1
+fi
+mkdir -p "$dir"
+cd "$dir"
+
+brew install --build-bottle "$formula"
+version=$(brew list --versions "$name" | awk '{ print $2 }')
+tag=$name-$version
+echo "$tag" >tag
+brew bottle --json --no-rebuild \
+    --root-url="https://github.com/tecolicom/homebrew-tap/releases/download/$tag" "$formula"
+brew uninstall "$formula"
+
+# the file is made as NAME--VERSION, and is looked for as NAME-VERSION
+made=$(echo "$name--$version".*.bottle.tar.gz)
+bottle=${made/--/-}
+mv "$made" "$bottle"
+# (the sandbox of Homebrew lets it read a bottle in its cache, and not here)
+cp "$bottle" "$(brew --cache)/"
+brew install "$(brew --cache)/$bottle"
+brew test "$formula"

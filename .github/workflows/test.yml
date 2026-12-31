@@ -2,6 +2,7 @@ name: Test Formulas
 
 on:
   push:
+    branches: ['**'] # not the tags of the bottles
     paths:
       - 'Formula/*.rb'
       - '.github/workflows/*.yml'

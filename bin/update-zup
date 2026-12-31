@@ -37,6 +37,7 @@ for target in aarch64-apple-darwin x86_64-apple-darwin \
         exit 1
     }
 done
-new=$(sed "/^  revision [0-9]/d" <<<"$new")
+# the bottles are of the old version: run bin/update-bottle for the new ones
+new=$(sed -e "/^  revision [0-9]/d" -e "/^  bottle do$/,/^$/d" <<<"$new")
 printf '%s\n' "$new" >"$formula"
 echo "$formula: $version"

@@ -1,0 +1,38 @@
+#!/bin/bash
+# Write the bottles of a published release into a formula
+# Usage: bin/update-bottle FORMULA [BOTTLE.TXT]
+#
+# Without the file, bottle.txt of the release is taken from GitHub.
+
+set -eu
+cd "$(dirname "$0")/.."
+
+name=${1:?usage: update-bottle FORMULA [BOTTLE.TXT]}
+formula=Formula/$name.rb
+if [ $# -gt 1 ]; then
+    block=$(cat "$2")
+else
+    version=$(sed -n -e 's/^  version "\(.*\)"/\1/p' -e 's/.*\/[a-z-]*-\([0-9.]*\)-[a-z0-9_]*-[a-z-]*\.tar\.gz"$/\1/p' "$formula" | head -1)
+    revision=$(sed -n 's/^  revision \([0-9]*\)$/_\1/p' "$formula")
+    tag=$name-${version:?no version in $formula}$revision
+    block=$(curl -sSfL "https://github.com/tecolicom/homebrew-tap/releases/download/$tag/bottle.txt")
+fi
+if [ "$(grep -cE '^    sha256 .*"[0-9a-f]{64}"$' <<<"$block")" -ne 4 ] ||
+   [ "$(sed -n '1p;$p' <<<"$block")" != "$(printf '  bottle do\n  end')" ]; then
+    echo "update-bottle: not the four bottles:" "$block" >&2
+    exit 1
+fi
+
+# in place of the old block, or before the first depends_on
+new=$(BLOCK=$block awk '
+    /^  bottle do$/ { skip = 1 }
+    skip { if (/^  end$/) { skip = 0; eat = 1 } next }
+    eat { eat = 0; if (/^$/) next }
+    /^  depends_on / && !done { print ENVIRON["BLOCK"] "\n"; done = 1 }
+    { print }
+    END { exit !done }' "$formula") || {
+    echo "update-bottle: no place for the bottles in $formula" >&2
+    exit 1
+}
+printf '%s\n' "$new" >"$formula"
+echo "$formula: $(grep -c '^    sha256 ' <<<"$block") bottles"
