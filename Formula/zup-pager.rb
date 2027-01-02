@@ -3,36 +3,28 @@ class ZupPager < Formula
   homepage "https://github.com/tecolicom/zup-pager"
   license "MIT"
 
-  bottle do
-    root_url "https://github.com/tecolicom/homebrew-tap/releases/download/zup-pager-0.1.0"
-    sha256 arm64_sequoia: "f8ea0e46564d6fd30bd760e5c9280365b68d2708ef6be0f7fdfeda0c44b12a2e"
-    sha256 sequoia:       "cc2f5745c6935391477b142b435b0a2b3611f4120e9547d5b8243872bc969389"
-    sha256 arm64_linux:   "cbd6f1c8456295c001c06d9915cb7be5db1dfdcb122ec93e475e9ec5f7b17865"
-    sha256 x86_64_linux:  "548b649ec3feccd3bf1568aa596ecc30650e1ee6bcedca81241e909acddde78a"
-  end
-
   depends_on "autoconf" => :build
   uses_from_macos "ncurses"
 
   # The version and the sums are written by bin/update-zup.
   on_macos do
     on_arm do
-      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "9ad36baa4a243bc9cea55cd0e34356d0701e92beaa58da3eff57365649ff20df"
+      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.2.0/zup-0.2.0-aarch64-apple-darwin.tar.gz"
+      sha256 "1e547e70ebc7ff3ea243ce4dc865a3f939101a565ee0d64120939d1a8b7b5572"
     end
     on_intel do
-      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "2f7d9e73dfe8e3a4365af5becd350887839d1dbc5a5eff5c78388470c9324a91"
+      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.2.0/zup-0.2.0-x86_64-apple-darwin.tar.gz"
+      sha256 "9d8a103411fe08f0cb015cc2a70058214bb49fc1232fadfaedde8ff54bd1e485"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "4cae6ed9726264f123bee633db906e43fcd54a7599f9c4c9b5b65acb20c1e3d2"
+      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.2.0/zup-0.2.0-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "e09cc154c03b04cc77db811266569b24c99668fb9cbc6ce820dd4788e9111e38"
     end
     on_intel do
-      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.1.0/zup-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "9f7ebec7d175720bc19fea8f3b56102ab4e8361cc30459de1520c83f3e450517"
+      url "https://github.com/tecolicom/zup-pager/releases/download/zup-v0.2.0/zup-0.2.0-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "76af8529e9ae97fa441b01173fbf43f1d595696e0845e9ac7d2fd37f1ff4d7f1"
     end
   end
 
@@ -40,9 +32,9 @@ class ZupPager < Formula
   # linked, so it does not conflict with the less of Homebrew.  Keep it
   # the same as Formula/less.rb.
   resource "less" do
-    url "https://github.com/kaz-utashiro/less/archive/cd66813cd52340332372dcb3c4d79c804762f797.tar.gz"
-    version "716.1"
-    sha256 "97e0d99a14d7b3730cbdbf4d1e30c972aeceba456520de14c4e4133fceab01c8"
+    url "https://github.com/kaz-utashiro/less/archive/01707bb73882e5d7833be0a2d7ac8731e908a1f8.tar.gz"
+    version "718.1"
+    sha256 "28a5f96ff79af16e2442eca84df4b1ad21619c970545e3b0b56ac83cacee6ae0"
   end
 
   def install
@@ -73,14 +65,6 @@ class ZupPager < Formula
 
     man1.install "zup.1"
     doc.install "LICENSE", "THIRD-PARTY-LICENSES", "README.md"
-  end
-
-  def caveats
-    <<~EOS
-      Source files and the code in Markdown are colored when skylighting is
-      installed:
-        brew install skylighting
-    EOS
   end
 
   test do
