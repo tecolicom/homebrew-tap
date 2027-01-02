@@ -3,6 +3,14 @@ class ZupPager < Formula
   homepage "https://github.com/tecolicom/zup-pager"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/tecolicom/homebrew-tap/releases/download/zup-pager-0.2.0"
+    sha256 arm64_sequoia: "84cae6034702643676181e6e7d7b028b7bda9ee4b503a996684438f2ecf10dd9"
+    sha256 sequoia:       "57f56099cd483063fdd1966d1aea74433a33b0baa3d3f0d986d36f4b8436b1e5"
+    sha256 arm64_linux:   "e42f4b8f7ae954a55e8d6518a4088b1bcbc1c3de50405fb1c76f3076dd5eff0c"
+    sha256 x86_64_linux:  "e8ca63cdbfaa69c7c1012ac9853cbc68d333cac13f69df4b7958da2bc9e1403a"
+  end
+
   depends_on "autoconf" => :build
   uses_from_macos "ncurses"
 
