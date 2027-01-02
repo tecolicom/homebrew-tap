@@ -1,9 +1,9 @@
 class Less < Formula
-  desc "Pager less with --align-record and --align-shift for paged layouts"
+  desc "Pager less with options for paged layouts, as --align-shift"
   homepage "https://github.com/kaz-utashiro/less"
-  url "https://github.com/kaz-utashiro/less/archive/cd66813cd52340332372dcb3c4d79c804762f797.tar.gz"
-  version "716.1"
-  sha256 "97e0d99a14d7b3730cbdbf4d1e30c972aeceba456520de14c4e4133fceab01c8"
+  url "https://github.com/kaz-utashiro/less/archive/9c8e9db9aad19e69048a800a982b713e9eb9685a.tar.gz"
+  version "716.2"
+  sha256 "6132ba8f0e8061cacee16082c4ccbaf2d1ffc1456fcf615073999dc0e55df134"
   license any_of: ["GPL-3.0-or-later", "BSD-2-Clause"]
 
   depends_on "autoconf" => :build
@@ -35,7 +35,8 @@ class Less < Formula
 
   test do
     assert_match "less", shell_output("#{bin}/less --version")
-    # --align-record and --align-shift are accepted (an unknown option would error out)
-    system bin/"less", "--align-record=10", "--align-shift", "-V"
+    # less does not fail with an unknown option, but tells that there is none
+    options = "--align-record=10 --align-shift --drop-hidden-osc=_"
+    refute_match "There is no", shell_output("#{bin}/less #{options} -V 2>&1")
   end
 end
